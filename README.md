@@ -14,7 +14,7 @@ Buka **index.html** di Chrome atau Edge. Tidak perlu instalasi, server, atau kon
 4. Sistem mencocokkan jawaban dengan kunci di bank soal. Huruf besar/kecil, spasi awal/akhir, dan spasi berlebih diabaikan. Kata, angka, dan tanda baca lainnya tetap harus cocok; tidak menggunakan pencocokan samar atau AI.
 5. Benar mudah: +1 poin/petak. Benar sulit: +3 poin/petak. Salah: −1 poin/petak, dengan minimum 0 poin dan petak 1.
 6. Jika belum mengirim jawaban sampai timer habis, soal otomatis selesai; poin dan posisi tetap. Jawaban yang baru diketik tetapi belum dikirim tidak dinilai.
-7. Kunci jawaban ditampilkan setelah soal selesai. Setelah sekitar 2,6 detik, permainan otomatis kembali ke papan. Tidak ada tombol manual Benar, Salah, atau Waktu Habis.
+7. Kotak jawaban ditutup sepenuhnya sebelum animasi memukul/terpukul dan pergerakan bidak dimulai di papan. Hasil serta kunci jawaban tampil sebagai notifikasi setelah animasi selesai; kotak jawaban tidak dibuka kembali. Saat waktu habis, kotak langsung tertutup tanpa animasi tinju. Tidak ada tombol manual Benar, Salah, atau Waktu Habis.
 
 Timer dapat dijeda oleh host. Input dan pengiriman jawaban dinonaktifkan saat dijeda. Berpindah tab atau memuat ulang halaman tidak menambah waktu timer yang sedang berjalan.
 

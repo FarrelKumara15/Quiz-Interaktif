@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id), E=window.QuizEngine;
 const colors=['#b6a0f6','#87d7b0','#f3b66f','#82bafa'];
 const key='adu-pintar-v1', clone=v=>JSON.parse(JSON.stringify(v));
-let bank=clone(window.DEFAULT_QUESTIONS),state=E.initial(),history=[],busy=false,timerId=null,deadline=0,toastId,advanceId;
+let bank=clone(window.DEFAULT_QUESTIONS),state=E.initial(),history=[],busy=false,timerId=null,deadline=0,toastId;
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.bank)&&saved.state?.teams?.length===4){bank=validateBank(saved.bank);state=saved.state;history=(saved.history||[]).slice(-80);if(state.pending?.running){state.pending.deadline??=Date.now()+state.pending.ms;state.pending.ms=Math.max(0,state.pending.deadline-Date.now());}}}catch{ /* Start safely when stored data is unavailable. */ }
 function persist(){try{localStorage.setItem(key,JSON.stringify({bank,state,history}));$('saveStatus').textContent='Tersimpan otomatis di browser ini';}catch{$('saveStatus').textContent='Penyimpanan browser tidak tersedia · ekspor soal sebagai cadangan';}}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
@@ -40,14 +40,13 @@ function runTimer(resume=false){
   deadline=resume&&Number.isFinite(p.deadline)?p.deadline:Date.now()+p.ms;
   p.running=true;p.deadline=deadline;clearInterval(timerId);timerId=setInterval(tick,80);persist();tick();
 }
-function scheduleNext(){clearTimeout(advanceId);advanceId=setTimeout(nextRound,2600);}
 function showQuestion(){
   const p=state.pending;
   $('questionTeam').replaceChildren(avatar(p.team),document.createTextNode('Kelompok '+(p.team+1)));
   $('questionLevel').textContent=p.question.level==='easy'?'MUDAH · +1 PETAK':'SULIT · +3 PETAK';
   $('questionText').textContent=p.question.text;$('answerInput').value=p.answer||'';
-  showLetters(!!p.result);$('answerForm').hidden=!!p.result;$('nextBtn').hidden=!p.result;$('cancelQuestionBtn').hidden=!!p.result;
-  $('questionFeedback').textContent=p.result?(p.result==='correct'?'Benar! +'+p.delta+' poin.':p.result==='wrong'?'Jawaban belum tepat. −1 poin, batas minimum 0.':'Waktu habis. Jawaban belum dikirim; poin dan posisi tetap.')+' Kembali ke papan otomatis…':'';
+  showLetters(false);$('answerForm').hidden=false;$('cancelQuestionBtn').hidden=false;
+  $('questionFeedback').textContent='';
   updateTimer();if(!$('questionDialog').open)$('questionDialog').showModal();
 }
 function startQuestion(level){
@@ -61,9 +60,12 @@ async function assess(result){
   if(result!=='timeout'&&state.pending.running&&Date.now()>=deadline)result='timeout';
   stopTimer();remember();const p=state.pending,from=state.teams[p.team].position;
   E.grade(state,result,bankTotal());busy=true;persist();render();pieceAt(p.team,from);
-  showQuestion();$('nextBtn').disabled=true;$('questionDialog').close();
+  $('questionDialog').close();
+  // Paint the uncovered board before starting any punch or recoil animation.
+  $('piece-'+p.team).scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   await animate(p.team,from,state.teams[p.team].position,p.delta);
-  busy=false;render();showQuestion();$('nextBtn').disabled=false;persist();scheduleNext();
+  busy=false;nextRound();
 }
 function submitAnswer(event){
   event.preventDefault();const p=state.pending;if(!p||p.result||busy)return;
@@ -73,7 +75,14 @@ function submitAnswer(event){
   $('questionFeedback').textContent=p.running?'Isi jawaban sebelum mengirim.':'Tekan Mulai untuk melanjutkan timer sebelum menjawab.';
   persist();
 }
-function nextRound(){if(!state.pending?.result||busy)return;clearTimeout(advanceId);stopTimer();state.pending=null;$('questionDialog').close();persist();render();if(state.ended)showWinner();}
+function nextRound(){
+  if(!state.pending?.result||busy)return;
+  const p=state.pending;
+  const message=p.result==='correct'?'Benar! +'+p.delta+' poin.':p.result==='wrong'?'Jawaban salah. −1 poin (minimum 0).':'Waktu habis. Poin dan posisi tetap.';
+  stopTimer();state.pending=null;$('questionDialog').close();persist();render();
+  toast('Kelompok '+(p.team+1)+' · '+message+' Kunci: '+p.question.answer+'.');
+  if(state.ended)showWinner();
+}
 function showWinner(){const end=state.ended;if(!end)return;$('winnerTitle').textContent=end.winners.length>1?'Kemenangan bersama!':'Kelompok '+(end.winners[0]+1)+' menang!';$('winnerReason').textContent=end.reason==='finish'?'Garis akhir ditaklukkan. Luar biasa!':'Bank soal habis. '+(end.winners.length>1?'Poin tertinggi diraih bersama.':'Poin tertinggi menjadi juara.');$('winnerScores').replaceChildren();state.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.points-a.points).forEach(t=>{const row=el('div','winner-score');row.append(avatar(t.i),el('span','','Kelompok '+(t.i+1)),el('b','',t.points+' poin'));$('winnerScores').append(row);});if(!$('winnerDialog').open)$('winnerDialog').showModal();}
 let confirmAction=null;function confirmActionDialog(title,text,action){$('confirmTitle').textContent=title;$('confirmText').textContent=text;confirmAction=action;$('confirmDialog').showModal();}
 $('confirmYes').onclick=()=>{$('confirmDialog').close();const fn=confirmAction;confirmAction=null;fn?.();};$('confirmNo').onclick=()=>{$('confirmDialog').close();confirmAction=null;};
@@ -86,7 +95,6 @@ $('exportBtn').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringi
 $('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('File terlalu besar. Maksimal 2 MB.');const imported=validateBank(JSON.parse(await file.text()));confirmActionDialog('Ganti bank soal & reset permainan?','Impor '+imported.length+' soal akan mengganti bank soal dan mengembalikan semua kelompok ke Start. Ekspor bank saat ini terlebih dahulu jika diperlukan.',()=>{bank=imported;state=E.initial();history=[];persist();resetEditor();renderBank();render();toast('Bank soal berhasil diimpor.');});}catch(err){$('editorStatus').textContent='Impor gagal: '+err.message;}e.target.value='';};
 $('bankDialog').addEventListener('close',()=>{if(!state.ended&&state.used.length&&remaining().length===0){state.ended=E.outcome(state,bankTotal());persist();render();if(state.ended)showWinner();}});
 $('easyBtn').onclick=()=>startQuestion('easy');$('hardBtn').onclick=()=>startQuestion('hard');$('answerForm').onsubmit=submitAnswer;$('timerBtn').onclick=()=>{if(state.pending?.running){stopTimer();updateTimer();persist();}else runTimer();};$('answerInput').oninput=e=>{if(state.pending){state.pending.answer=e.target.value;persist();}};
-$('nextBtn').onclick=nextRound;
 $('cancelQuestionBtn').onclick=()=>{stopTimer();confirmActionDialog('Batalkan soal ini?','Soal tidak dianggap terpakai. Poin dan posisi tidak berubah.',()=>{state.pending=null;$('questionDialog').close();persist();render();});updateTimer();persist();};
 $('questionDialog').addEventListener('cancel',e=>e.preventDefault());
 $('undoBtn').onclick=()=>{if(!history.length||busy||state.pending)return;state=history.pop();state.pending=null;persist();render();toast('Aksi terakhir dibatalkan.');};
@@ -95,6 +103,6 @@ $('rulesBtn').onclick=()=>$('rulesDialog').showModal();document.querySelectorAll
 $('fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('Gunakan F11 untuk layar penuh di browser.');}};
 document.addEventListener('visibilitychange',()=>{tick();persist();});
 window.addEventListener('beforeunload',()=>{persist();});
-buildBoard();new ResizeObserver(()=>{if(!busy)state.teams.forEach((t,i)=>pieceAt(i,t.position));}).observe($('board'));render();persist();if(state.pending){showQuestion();if(state.pending.result)scheduleNext();else if(state.pending.running)runTimer(true);}else if(state.ended)showWinner();
+buildBoard();new ResizeObserver(()=>{if(!busy)state.teams.forEach((t,i)=>pieceAt(i,t.position));}).observe($('board'));render();persist();if(state.pending){if(state.pending.result)nextRound();else{showQuestion();if(state.pending.running)runTimer(true);}}else if(state.ended)showWinner();
 })();
 

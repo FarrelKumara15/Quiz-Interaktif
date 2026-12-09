@@ -9,7 +9,7 @@ Buka `index.html` di browser modern (Chrome atau Edge). Tidak perlu menginstal a
 3. Tawarkan tingkat soal secara lisan. Pilih kelompok yang mengangkat tangan terlebih dahulu, lalu klik **Soal Mudah** atau **Soal Sulit**.
 4. Timer 10 detik langsung berjalan. **Pause** memberi host waktu untuk membaca atau mencatat jawaban. Saat dijeda, input jawaban dinonaktifkan. Timer yang sedang berjalan tetap dihitung saat pindah tab atau memuat ulang halaman.
 5. Host mengetik jawaban kelompok lalu menekan **Enter** atau **Kirim jawaban**. Sistem otomatis mencocokkannya dengan kunci jawaban; huruf besar/kecil dan spasi berlebih diabaikan. Input kosong tidak dikirim.
-6. Animasi bidak ditampilkan di papan, lalu hasil dan kunci jawaban muncul. Permainan otomatis kembali ke papan setelah sekitar 2,6 detik. **Kembali ke papan** dapat ditekan untuk melanjutkan lebih cepat. Tidak ada tombol manual Benar, Salah, atau Waktu Habis.
+6. Kotak jawaban tertutup sepenuhnya, kemudian animasi memukul/terpukul dan pergerakan bidak ditampilkan di papan. Hasil dan kunci jawaban muncul sebagai notifikasi setelah animasi, tanpa membuka kembali kotak jawaban. Saat waktu habis, kotak langsung tertutup tanpa animasi tinju. Tidak ada tombol manual Benar, Salah, atau Waktu Habis.
 
 ## Aturan
 
