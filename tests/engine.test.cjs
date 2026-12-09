@@ -16,14 +16,18 @@ test('wrong answers are not graded by partial match; signs remain meaningful',()
   assert.equal(E.answerResult(p,'MARS',1000),'wrong');
   p.question.answer='-1';assert.equal(E.answerResult(p,'1',1000),'wrong');
 });
-test('blank input and paused timer cannot submit; expiration wins over a late answer',()=>{
+test('blank input cannot submit; paused timer can submit while time remains; expiration wins over a late answer',()=>{
   const p=question(E.initial());
   assert.equal(E.answerResult(p,'  ',1000),null);
   assert.equal(E.answerResult(p,'BUMI',1999),'correct');
   assert.equal(E.answerResult(p,'BUMI',2000),'timeout');
   assert.equal(E.answerResult(p,'',2001),'timeout');
-  p.running=false;assert.equal(E.answerResult(p,'BUMI',1000),null);
-  p.result='correct';assert.equal(E.answerResult(p,'BUMI',1000),null);
+  p.running=false;p.deadline=null;p.ms=4500;
+  assert.equal(E.answerResult(p,'  ',1000),null);
+  assert.equal(E.answerResult(p,'BUMI',1000),'correct');
+  assert.equal(E.answerResult(p,'MARS',1000),'wrong');
+  p.ms=0;assert.equal(E.answerResult(p,'BUMI',1000),'timeout');
+  p.ms=4500;p.result='correct';assert.equal(E.answerResult(p,'BUMI',1000),null);
 });
 test('submitted answer awards once, advances easy/hard, and rejects duplicate grading',()=>{
   const s=E.initial();question(s);

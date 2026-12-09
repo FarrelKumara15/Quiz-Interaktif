@@ -16,7 +16,7 @@ Buka **index.html** di Chrome atau Edge. Tidak perlu instalasi, server, atau kon
 6. Jika belum mengirim jawaban sampai timer habis, soal otomatis selesai; poin dan posisi tetap. Jawaban yang baru diketik tetapi belum dikirim tidak dinilai.
 7. Kotak jawaban ditutup sepenuhnya sebelum animasi memukul/terpukul dan pergerakan bidak dimulai di papan. Hasil serta kunci jawaban tampil sebagai notifikasi setelah animasi selesai; kotak jawaban tidak dibuka kembali. Saat waktu habis, kotak langsung tertutup tanpa animasi tinju. Tidak ada tombol manual Benar, Salah, atau Waktu Habis.
 
-Timer dapat dijeda oleh host. Input dan pengiriman jawaban dinonaktifkan saat dijeda. Berpindah tab atau memuat ulang halaman tidak menambah waktu timer yang sedang berjalan.
+Timer dapat dijeda oleh host. Host tetap dapat mengetik dan mengirim jawaban saat timer dijeda. Berpindah tab atau memuat ulang halaman tidak menambah waktu timer yang sedang berjalan.
 
 ## Bank soal
 

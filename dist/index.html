@@ -1,31 +1,325 @@
 <!doctype html>
 <html lang="id">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141b"><title>Adu Pintar — Arena Kuis</title><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12142D">
+  <title>Adu Pintar — Pixel F1 Grand Prix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="topbar"><a class="brand" href="./" aria-label="Adu Pintar"><span class="brand-icon">a<span>p</span><i></i></span><span>adu<span class="light">pintar</span><small>ARENA KUIS KELOMPOK</small></span></a><nav><button id="rulesBtn" class="quiet">Cara main</button><button id="bankBtn" class="quiet">▤ &nbsp; Bank soal <span id="bankCount" class="pill">60</span></button><button id="fullscreenBtn" class="icon-btn" title="Layar penuh" aria-label="Layar penuh">⛶</button></nav></header>
+<div class="race-stripe" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Adu Pintar Pixel F1 Grand Prix">
+    <span class="brand-badge" aria-hidden="true">
+      <svg class="brand-flag" viewBox="0 0 20 16" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="4" y="0" width="4" height="4" fill="#12142D"/>
+        <rect x="8" y="0" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="12" y="0" width="4" height="4" fill="#12142D"/>
+        <rect x="16" y="0" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="0" y="4" width="4" height="4" fill="#12142D"/>
+        <rect x="4" y="4" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="8" y="4" width="4" height="4" fill="#12142D"/>
+        <rect x="12" y="4" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="16" y="4" width="4" height="4" fill="#12142D"/>
+        <rect x="0" y="8" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="4" y="8" width="4" height="4" fill="#12142D"/>
+        <rect x="8" y="8" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="12" y="8" width="4" height="4" fill="#12142D"/>
+        <rect x="16" y="8" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="0" y="12" width="4" height="4" fill="#12142D"/>
+        <rect x="4" y="12" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="8" y="12" width="4" height="4" fill="#12142D"/>
+        <rect x="12" y="12" width="4" height="4" fill="#F5F7FF"/>
+        <rect x="16" y="12" width="4" height="4" fill="#12142D"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-title">ADU<span>PINTAR</span></span>
+      <small>PIXEL F1 GRAND PRIX · 16-BIT ARENA</small>
+    </span>
+    <span class="header-lights" aria-hidden="true" title="F1 Start Gantry">
+      <i></i><i></i><i></i><i></i><i></i>
+    </span>
+  </a>
+  <nav aria-label="Navigasi utama">
+    <button id="rulesBtn" type="button" class="quiet">Aturan GP</button>
+    <button id="bankBtn" type="button" class="quiet">Bank Soal <span id="bankCount" class="pill">60</span></button>
+    <button id="muteBtn" type="button" class="quiet sfx-btn" aria-pressed="false" aria-label="Efek suara 8-bit aktif. Tekan untuk bisukan." title="Efek suara 8-bit (M)">♪ SFX ON <kbd>M</kbd></button>
+    <button id="fullscreenBtn" type="button" class="icon-btn" title="Layar penuh" aria-label="Layar penuh">⛶</button>
+  </nav>
+</header>
+
 <main>
-<section class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span> REBUTAN · 4 KELOMPOK</div><h1>Satu arena. Adu <em>pintar.</em></h1><p>Angkat tangan, jawab tantangan, taklukkan garis akhir.</p></div><button id="resetBtn" class="quiet reset">↻ &nbsp; Permainan baru</button></section>
-<div class="arena-layout"><section class="arena-main">
-<div class="board-card"><div class="board-heading"><div><span class="eyebrow">PAPAN PERMAINAN</span><h2>Perjalanan ke kemenangan</h2></div><span class="board-tag">30 PETAK <span>·</span> 1 PEMENANG</span></div><div id="board" class="board" aria-label="Papan permainan 30 petak"><div id="cells" class="cells"></div><div id="pieces" class="pieces"></div></div><div class="board-legend"><span><i class="legend-swatch lime"></i> Mudah <b>+1</b></span><span><i class="legend-swatch purple"></i> Sulit <b>+3</b></span><span><i class="legend-swatch red"></i> Salah <b>−1</b></span><span class="timeout-legend">Waktu habis <b>tetap</b></span></div></div>
-<div class="section-line"><h2>Pilih kelompok penjawab</h2><span>Bebas rebutan, tanpa urutan</span></div><div id="teams" class="team-grid"></div>
-</section><aside class="host-panel"><div class="panel-top"><span class="eyebrow">KENDALI HOST</span><span class="host-badge">MODERATOR</span></div><div id="selection" class="selection"></div><div class="divider"></div><div class="section-line"><h2>Pilih tantangan</h2><span>10 detik / soal</span></div><p class="muted control-hint">Pilih kelompok, lalu buka soal.</p><button id="easyBtn" class="difficulty easy"><span class="difficulty-icon">✦</span><span><strong>Soal Mudah</strong><small id="easyCount"></small></span><b>+1<small>PETAK</small></b></button><button id="hardBtn" class="difficulty hard"><span class="difficulty-icon">ϟ</span><span><strong>Soal Sulit</strong><small id="hardCount"></small></span><b>+3<small>PETAK</small></b></button><div class="host-note"><span>✋</span><p>Siapa cepat, dia menjawab.<br>Kelompok boleh menjawab berturut-turut.</p></div><div class="divider"></div><div class="section-line"><h2>Jejak permainan</h2><span id="roundCount">0 soal</span></div><div id="activity" class="activity"></div><button id="undoBtn" class="quiet full">↶ &nbsp; Batalkan aksi terakhir</button><details id="manualDetails"><summary>Koreksi posisi manual</summary><p class="muted">Untuk kelompok terpilih. Poin ikut berubah.</p><div class="manual-buttons"><button data-move="-1">−1</button><button data-move="1">+1</button><button data-move="3">+3</button></div></details></aside></div>
-<footer><span>ADU PINTAR <span class="footer-sep">/</span> Belajar seru, menang bersama.</span><span id="saveStatus">Tersimpan otomatis di browser ini</span></footer>
+  <section class="page-heading">
+    <div class="heading-copy">
+      <div class="eyebrow"><span class="live-dot"></span> GRAND PRIX REBUTAN · 4 TIM F1 · 30 PETAK</div>
+      <h1>Lampu padam. <em>Gaspol!</em></h1>
+      <p>Rebut giliran, jawab cepat sebelum lampu habis, dan rebut podium pertama di garis finish.</p>
+    </div>
+    <button id="resetBtn" type="button" class="quiet reset">↻ Balapan Baru</button>
+  </section>
+
+  <div class="arena-layout">
+    <section class="arena-main">
+      <div class="board-card">
+        <div class="board-heading">
+          <div>
+            <span class="eyebrow">SIRKUIT GRAND PRIX · LIVE TRACK MAP</span>
+            <h2>Sirkuit 30 Petak · 3 Sektor</h2>
+          </div>
+          <div class="board-badges">
+            <span class="sector-chip s1">S1 · 01-10</span>
+            <span class="sector-chip s2">S2 · 11-20</span>
+            <span class="sector-chip s3">S3 · 21-30</span>
+            <span class="board-tag">30 PETAK <span>·</span> 1 JUARA</span>
+          </div>
+        </div>
+
+        <div class="board-kerb">
+          <div id="board" class="board" aria-label="Papan sirkuit balapan 30 petak">
+            <div id="cells" class="cells"></div>
+            <div id="pieces" class="pieces"></div>
+            <div id="boardFx" class="board-fx" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div id="boardTelemetry" class="board-telemetry" role="status" aria-live="polite">
+          START GRID · Arahkan kursor ke petak untuk telemetri lintasan.
+        </div>
+
+        <div class="board-legend">
+          <span><i class="legend-swatch lime"></i> Drive Mudah <b>+1</b></span>
+          <span><i class="legend-swatch purple"></i> Turbo DRS Sulit <b>+3</b></span>
+          <span><i class="legend-swatch red"></i> Spin-Out Salah <b>−1</b></span>
+          <span class="timeout-legend"><i class="legend-swatch amber"></i> Waktu Habis <b>TETAP</b></span>
+        </div>
+      </div>
+
+      <div class="section-line">
+        <h2>Pit Wall · Pilih Tim Penjawab</h2>
+        <span>Rebutan bebas · Pintasan <kbd>1</kbd>–<kbd>4</kbd></span>
+      </div>
+      <div id="teams" class="team-grid"></div>
+    </section>
+
+    <aside class="host-panel" aria-label="Kendali Race Control">
+      <div class="panel-top">
+        <span class="eyebrow">RACE CONTROL</span>
+        <span class="host-badge">MODERATOR</span>
+      </div>
+
+      <div id="selection" class="selection"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-line">
+        <h2>Buka Tantangan</h2>
+        <span>10 detik / soal</span>
+      </div>
+      <p class="muted control-hint">Pilih tim penjawab, lalu tekan mode kecepatan.</p>
+
+      <button id="easyBtn" type="button" class="difficulty easy">
+        <span class="difficulty-icon" aria-hidden="true">»</span>
+        <span>
+          <strong>Drive · Mudah <kbd>E</kbd></strong>
+          <small id="easyCount"></small>
+        </span>
+        <b>+1<small>PETAK</small></b>
+      </button>
+
+      <button id="hardBtn" type="button" class="difficulty hard">
+        <span class="difficulty-icon" aria-hidden="true">⚡</span>
+        <span>
+          <strong>Turbo DRS · Sulit <kbd>H</kbd></strong>
+          <small id="hardCount"></small>
+        </span>
+        <b>+3<small>PETAK</small></b>
+      </button>
+
+      <div class="host-note">
+        <span aria-hidden="true">🏁</span>
+        <p>Siapa cepat angkat tangan, dia melaju.<br>Tim yang sama boleh menjawab beruntun.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-line">
+        <h2>Lap Telemetry Log</h2>
+        <span id="roundCount">0 soal</span>
+      </div>
+      <div id="activity" class="activity"></div>
+
+      <button id="undoBtn" type="button" class="quiet full">↶ Batalkan Aksi Terakhir</button>
+
+      <details id="manualDetails">
+        <summary>Pit Stewards · Koreksi Manual</summary>
+        <p class="muted">Terapkan penalti/bonus untuk tim terpilih. Poin ikut berubah.</p>
+        <div class="manual-buttons">
+          <button type="button" data-move="-1">−1</button>
+          <button type="button" data-move="1">+1</button>
+          <button type="button" data-move="3">+3</button>
+        </div>
+      </details>
+    </aside>
+  </div>
+
+  <footer>
+    <span>ADU PINTAR F1 GP <span class="footer-sep">/</span> 16-Bit Pixel Grand Prix Quiz</span>
+    <span id="saveStatus">Tersimpan otomatis di browser ini</span>
+  </footer>
 </main>
-<dialog id="questionDialog" class="question-dialog">
-  <div class="modal-top"><span id="questionTeam" class="team-label"></span><span id="questionLevel" class="pill"></span></div>
+
+<dialog id="questionDialog" class="question-dialog" aria-labelledby="questionText">
+  <div class="modal-top">
+    <span id="questionTeam" class="team-label"></span>
+    <span id="questionLevel" class="pill"></span>
+  </div>
   <div class="question-body">
-    <span class="eyebrow">TANTANGAN UNTUK KELOMPOKMU</span><h2 id="questionText"></h2>
-    <div id="letterBoxes" class="letter-boxes" aria-label="Petunjuk jumlah huruf"></div><p id="letterHint" class="muted"></p>
-    <div class="timer-row"><div id="timer" class="timer" role="timer" aria-label="Sisa waktu">10<span>DETIK</span></div><div><strong id="timerLabel">Waktunya menjawab!</strong><p class="muted">Ketik jawaban kelompok. Sistem menilai otomatis.</p><button id="timerBtn" class="quiet">Ⅱ Pause</button></div></div>
-    <form id="answerForm" autocomplete="off"><label class="input-label" for="answerInput">Jawaban kelompok</label><div class="answer-row"><input id="answerInput" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Ketik jawaban di sini…" aria-describedby="answerHelp"><button id="submitAnswerBtn" type="submit" class="primary">Kirim jawaban</button></div><p id="answerHelp" class="muted">Tekan Enter untuk mengirim. Huruf besar/kecil dan spasi berlebih diabaikan.</p></form>
+    <span class="eyebrow">PIT RADIO · TANTANGAN LAP AKTIF</span>
+    <h2 id="questionText"></h2>
+    <div id="letterBoxes" class="letter-boxes" aria-label="Petunjuk jumlah huruf"></div>
+    <p id="letterHint" class="muted"></p>
+
+    <div class="timer-row">
+      <div id="timer" class="timer" role="timer" aria-label="Sisa waktu">10<span>DETIK</span></div>
+      <div class="timer-panel">
+        <div class="f1-gantry">
+          <div id="startLights" class="start-lights" aria-hidden="true">
+            <span class="f1-led on"></span>
+            <span class="f1-led on"></span>
+            <span class="f1-led on"></span>
+            <span class="f1-led on"></span>
+            <span class="f1-led on"></span>
+          </div>
+          <span class="gantry-tag">START LIGHTS</span>
+        </div>
+        <div class="rpm-track" aria-hidden="true">
+          <div id="rpmFill" class="rpm-fill"></div>
+        </div>
+        <div class="timer-meta">
+          <div>
+            <strong id="timerLabel">Lampu padam! Jawab sekarang!</strong>
+            <p class="muted">Ketik jawaban tim. Sistem menilai otomatis.</p>
+          </div>
+          <button id="timerBtn" type="button" class="quiet">Ⅱ Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="answerForm" autocomplete="off">
+      <label class="input-label" for="answerInput">Jawaban Tim</label>
+      <div class="answer-row">
+        <input id="answerInput" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Ketik jawaban di sini…" aria-describedby="answerHelp">
+        <button id="submitAnswerBtn" type="submit" class="primary">Kirim Jawaban</button>
+      </div>
+      <p id="answerHelp" class="muted">Tekan Enter untuk mengirim. Huruf besar/kecil dan spasi berlebih diabaikan.</p>
+    </form>
+
     <p id="questionFeedback" class="feedback" role="status"></p>
-    <div class="question-bottom"><button id="cancelQuestionBtn" class="quiet">Batalkan soal</button></div>
+    <div class="question-bottom">
+      <button id="cancelQuestionBtn" type="button" class="quiet">Batalkan Soal</button>
+    </div>
   </div>
 </dialog>
-<dialog id="bankDialog" class="wide-dialog"><div class="modal-top"><div><span class="eyebrow">RUANG PERSIAPAN</span><h2>Bank soal</h2></div><button class="icon-btn" data-close="bankDialog" aria-label="Tutup bank soal">✕</button></div><p class="muted">Masukkan pertanyaan dan jawaban kunci untuk penilaian otomatis. Soal diacak tanpa pengulangan. Perubahan tersimpan di browser ini; ekspor untuk membuat cadangan.</p><div class="bank-toolbar"><label>Filter <select id="bankFilter"><option value="all">Semua soal</option><option value="easy">Mudah</option><option value="hard">Sulit</option></select></label><div><button id="exportBtn" class="quiet">Ekspor JSON</button><button id="importBtn" class="quiet">Impor JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div><form id="questionForm" class="editor"><input id="editId" type="hidden"><div class="editor-row"><label>Tingkat<select id="editLevel"><option value="easy">Mudah (+1)</option><option value="hard">Sulit (+3)</option></select></label><label>Jawaban<input id="editAnswer" required maxlength="60" placeholder="Contoh: GRAVITASI"></label></div><label>Pertanyaan<textarea id="editText" required maxlength="500" rows="2" placeholder="Tulis pertanyaan…"></textarea></label><div class="editor-actions"><span id="editorStatus" class="muted" role="status">Tambahkan soal sesuai materi kelasmu.</span><button id="cancelEditBtn" type="button" class="quiet" hidden>Batal edit</button><button class="primary" type="submit" id="saveQuestionBtn">Tambah soal</button></div></form><div id="bankList" class="bank-list"></div></dialog>
-<dialog id="rulesDialog" class="info-dialog"><div class="modal-top"><h2>Cara bermain</h2><button class="icon-btn" data-close="rulesDialog" aria-label="Tutup aturan">✕</button></div><p>Empat kelompok, satu layar, semua kendali di tangan host.</p><ol><li>Host menawarkan soal mudah atau sulit. Kelompok mengangkat tangan untuk merebut kesempatan.</li><li>Klik kelompok penjawab, lalu tingkat soal. Timer 10 detik langsung dimulai; host dapat menjedanya.</li><li>Host mengetik jawaban kelompok lalu menekan Enter atau Kirim jawaban. Sistem langsung mencocokkannya dengan jawaban di bank soal.</li><li>Benar: maju 1 petak (mudah) atau 3 petak (sulit). Salah: mundur 1 petak. Jika belum mengirim jawaban saat 10 detik habis, soal otomatis selesai dan bidak tetap diam.</li><li>Kelompok yang sama boleh menjawab lagi pada soal berikutnya.</li></ol><h3>Posisi & poin</h3><p>Semua mulai dari petak 1 dengan 0 poin. Benar memberi +1 atau +3 poin; salah −1 poin dengan batas bawah 0. Posisi dibatasi petak 1–30. Tidak ada bonus kecepatan maupun petak lompatan khusus.</p><h3>Menentukan pemenang</h3><p>Kelompok yang mencapai atau melewati petak 30 menang. Jika semua soal habis, poin tertinggi menang. Jika poin sama, kelompok berbagi kemenangan.</p><p class="muted">Animasi tinju hanya efek visual. Bidak selalu mengikuti nomor petak. Gunakan Batalkan aksi terakhir untuk memperbaiki penilaian.</p></dialog>
-<dialog id="confirmDialog" class="info-dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button id="confirmNo" class="quiet">Batal</button><button id="confirmYes" class="primary">Lanjutkan</button></div></dialog>
-<dialog id="winnerDialog" class="winner-dialog"><div class="trophy">✦</div><span class="eyebrow">PERMAINAN SELESAI</span><h2 id="winnerTitle"></h2><p id="winnerReason"></p><div id="winnerScores"></div><div class="dialog-actions"><button id="viewBoardBtn" class="quiet">Lihat papan</button><button id="winnerResetBtn" class="primary">Main lagi</button></div></dialog>
-<div id="toast" class="toast" role="status"></div>
+
+<dialog id="bankDialog" class="wide-dialog" aria-labelledby="bankHeading">
+  <div class="modal-top">
+    <div>
+      <span class="eyebrow">GARASI TIM · PERSIAPAN</span>
+      <h2 id="bankHeading">Bank Soal Grand Prix</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close="bankDialog" aria-label="Tutup bank soal">✕</button>
+  </div>
+  <p class="muted">Kelola pertanyaan dan kunci jawaban untuk penilaian otomatis. Soal diacak tanpa pengulangan dan tersimpan otomatis di browser; ekspor JSON untuk cadangan.</p>
+  <div class="bank-toolbar">
+    <label>Filter Tingkat
+      <select id="bankFilter">
+        <option value="all">Semua soal</option>
+        <option value="easy">Mudah (+1 Drive)</option>
+        <option value="hard">Sulit (+3 Turbo DRS)</option>
+      </select>
+    </label>
+    <div>
+      <button id="exportBtn" type="button" class="quiet">Ekspor JSON</button>
+      <button id="importBtn" type="button" class="quiet">Impor JSON</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <form id="questionForm" class="editor">
+    <input id="editId" type="hidden">
+    <div class="editor-row">
+      <label>Tingkat
+        <select id="editLevel">
+          <option value="easy">Mudah (+1)</option>
+          <option value="hard">Sulit (+3)</option>
+        </select>
+      </label>
+      <label>Jawaban Kunci
+        <input id="editAnswer" required maxlength="60" placeholder="Contoh: GRAVITASI">
+      </label>
+    </div>
+    <label>Pertanyaan
+      <textarea id="editText" required maxlength="500" rows="2" placeholder="Tulis pertanyaan…"></textarea>
+    </label>
+    <div class="editor-actions">
+      <span id="editorStatus" class="muted" role="status">Tambahkan soal sesuai materi kelasmu.</span>
+      <button id="cancelEditBtn" type="button" class="quiet" hidden>Batal edit</button>
+      <button class="primary" type="submit" id="saveQuestionBtn">Tambah soal</button>
+    </div>
+  </form>
+
+  <div id="bankList" class="bank-list"></div>
+</dialog>
+
+<dialog id="rulesDialog" class="info-dialog" aria-labelledby="rulesHeading">
+  <div class="modal-top">
+    <div>
+      <span class="eyebrow">REGULASI BALAPAN</span>
+      <h2 id="rulesHeading">Cara Bermain F1 Grand Prix</h2>
+    </div>
+    <button type="button" class="icon-btn" data-close="rulesDialog" aria-label="Tutup aturan">✕</button>
+  </div>
+  <p>Empat tim F1, satu sirkuit 30 petak, semua kendali di tangan Race Control (host).</p>
+  <ol>
+    <li>Host menawarkan soal <strong>Drive Mudah (+1)</strong> atau <strong>Turbo DRS Sulit (+3)</strong>. Kelompok angkat tangan untuk merebut giliran.</li>
+    <li>Pilih tim di Pit Wall (atau tekan <kbd>1</kbd>–<kbd>4</kbd>), lalu buka soal (<kbd>E</kbd> / <kbd>H</kbd>). Timer 10 detik dan 5 lampu start langsung berjalan; host dapat menjeda kapan saja.</li>
+    <li>Host mengetik jawaban tim lalu menekan <strong>Enter</strong> atau <strong>Kirim Jawaban</strong>. Sistem mencocokkan otomatis dengan kunci di bank soal.</li>
+    <li><strong>Benar:</strong> melaju +1 petak (Drive) atau +3 petak (Turbo DRS). <strong>Salah:</strong> Spin-Out mundur −1 petak. <strong>Waktu habis:</strong> mobil tetap di petak saat ini.</li>
+    <li>Tim yang sama boleh merebut soal berikutnya berturut-turut. Tekan <kbd>M</kbd> untuk mengaktifkan/membisukan efek suara 8-bit.</li>
+  </ol>
+  <h3>Posisi &amp; Poin</h3>
+  <p>Semua tim mulai dari <strong>START (Petak 01)</strong> dengan 0 poin. Benar memberi +1 atau +3 poin; salah −1 poin (minimum 0). Posisi dibatasi pada petak 1–30.</p>
+  <h3>Menentukan Juara Grand Prix</h3>
+  <p>Tim pertama yang menembus <strong>FINISH (Petak 30)</strong> langsung menjadi juara. Jika seluruh bank soal habis, tim dengan poin tertinggi naik ke podium tertinggi (poin sama berbagi juara).</p>
+  <p class="muted">Gunakan tombol <strong>Batalkan Aksi Terakhir</strong> atau menu <strong>Koreksi Manual</strong> untuk keputusan steward instan.</p>
+</dialog>
+
+<dialog id="confirmDialog" class="info-dialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmText"></p>
+  <div class="dialog-actions">
+    <button id="confirmNo" type="button" class="quiet">Batal</button>
+    <button id="confirmYes" type="button" class="primary">Lanjutkan</button>
+  </div>
+</dialog>
+
+<dialog id="winnerDialog" class="winner-dialog" aria-labelledby="winnerTitle">
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <div class="trophy" aria-hidden="true">🏆</div>
+  <span class="eyebrow">CHECKERED FLAG · GRAND PRIX FINISH</span>
+  <h2 id="winnerTitle"></h2>
+  <p id="winnerReason"></p>
+  <div id="winnerScores" class="winner-scores"></div>
+  <div class="dialog-actions">
+    <button id="viewBoardBtn" type="button" class="quiet">Lihat Sirkuit</button>
+    <button id="winnerResetBtn" type="button" class="primary">Balapan Lagi</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="questions.js"></script><script src="engine.js"></script><script src="app.js"></script>
-</body></html>
+</body>
+</html>

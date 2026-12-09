@@ -4,7 +4,8 @@
   "private": true,
   "description": "Kuis rebutan empat kelompok dengan penilaian jawaban otomatis",
   "scripts": {
+    "dev": "node scripts/dev-server.cjs",
     "build": "node scripts/build-standalone.cjs",
-    "test": "node --test tests/engine.test.cjs"
+    "test": "node --test \"tests/*.test.cjs\""
   }
 }

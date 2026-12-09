@@ -7,8 +7,8 @@
   function normalizeAnswer(value){return String(value??'').normalize('NFKC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('id-ID');}
   function answerResult(pending,answer,now=Date.now()){
     if(!pending||pending.result)return null;
-    if(pending.running&&Number.isFinite(pending.deadline)&&now>=pending.deadline)return 'timeout';
-    if(!pending.running||!normalizeAnswer(answer))return null;
+    if((pending.running&&Number.isFinite(pending.deadline)&&now>=pending.deadline)||(Number.isFinite(pending.ms)&&pending.ms<=0))return 'timeout';
+    if(!normalizeAnswer(answer))return null;
     return normalizeAnswer(answer)===normalizeAnswer(pending.question.answer)?'correct':'wrong';
   }
   const api={initial,move,outcome,grade,coords,normalizeAnswer,answerResult};root.QuizEngine=api;if(typeof module!=='undefined')module.exports=api;

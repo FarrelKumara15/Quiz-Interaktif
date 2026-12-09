@@ -7,7 +7,7 @@ Buka `index.html` di browser modern (Chrome atau Edge). Tidak perlu menginstal a
 1. Sambungkan laptop host ke proyektor/TV. Gunakan tombol layar penuh atau F11.
 2. Pilih **Bank soal** untuk menambah/mengedit soal. Tersedia 60 soal pengetahuan umum contoh; sesuaikan dengan materi dan usia peserta.
 3. Tawarkan tingkat soal secara lisan. Pilih kelompok yang mengangkat tangan terlebih dahulu, lalu klik **Soal Mudah** atau **Soal Sulit**.
-4. Timer 10 detik langsung berjalan. **Pause** memberi host waktu untuk membaca atau mencatat jawaban. Saat dijeda, input jawaban dinonaktifkan. Timer yang sedang berjalan tetap dihitung saat pindah tab atau memuat ulang halaman.
+4. Timer 10 detik langsung berjalan. **Pause** memberi host waktu untuk membaca atau mencatat jawaban; saat dijeda, host tetap dapat mengetik dan mengirim jawaban. Timer yang sedang berjalan tetap dihitung saat pindah tab atau memuat ulang halaman.
 5. Host mengetik jawaban kelompok lalu menekan **Enter** atau **Kirim jawaban**. Sistem otomatis mencocokkannya dengan kunci jawaban; huruf besar/kecil dan spasi berlebih diabaikan. Input kosong tidak dikirim.
 6. Kotak jawaban tertutup sepenuhnya, kemudian animasi memukul/terpukul dan pergerakan bidak ditampilkan di papan. Hasil dan kunci jawaban muncul sebagai notifikasi setelah animasi, tanpa membuka kembali kotak jawaban. Saat waktu habis, kotak langsung tertutup tanpa animasi tinju. Tidak ada tombol manual Benar, Salah, atau Waktu Habis.
 
