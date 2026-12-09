@@ -1,0 +1,10 @@
+{
+  "name": "quiz-interaktif",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Kuis rebutan empat kelompok dengan penilaian jawaban otomatis",
+  "scripts": {
+    "build": "node scripts/build-standalone.cjs",
+    "test": "node --test tests/engine.test.cjs"
+  }
+}
