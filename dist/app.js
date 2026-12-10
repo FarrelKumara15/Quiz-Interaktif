@@ -12,7 +12,8 @@ const TEAMS = [
 ];
 const colors = TEAMS.map(t => t.primary);
 
-const STORAGE_KEY = 'adu-pintar-v1';
+// Separate this quiz pack from the old sample bank; existing browser data stays intact.
+const STORAGE_KEY = 'adu-pintar-error-correction-v1';
 const PREFS_KEY = 'adu-pintar-prefs-v1';
 const clone = v => JSON.parse(JSON.stringify(v));
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

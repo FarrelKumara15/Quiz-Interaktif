@@ -5,7 +5,7 @@ Buka `index.html` di browser modern (Chrome atau Edge). Tidak perlu menginstal a
 ## Mulai bermain
 
 1. Sambungkan laptop host ke proyektor/TV. Gunakan tombol layar penuh atau F11.
-2. Pilih **Bank soal** untuk menambah/mengedit soal. Tersedia 60 soal pengetahuan umum contoh; sesuaikan dengan materi dan usia peserta.
+2. Pilih **Bank soal** untuk menambah/mengedit soal. Tersedia 100 soal Error Correction: 50 Mudah dan 50 Sulit. Kunci mengikuti daftar yang diberikan. Cadangan impor tersedia di `bank-soal-error-correction.json`.
 3. Tawarkan tingkat soal secara lisan. Pilih kelompok yang mengangkat tangan terlebih dahulu, lalu klik **Soal Mudah** atau **Soal Sulit**.
 4. Timer 10 detik langsung berjalan. **Pause** memberi host waktu untuk membaca atau mencatat jawaban; saat dijeda, host tetap dapat mengetik dan mengirim jawaban. Timer yang sedang berjalan tetap dihitung saat pindah tab atau memuat ulang halaman.
 5. Host mengetik jawaban kelompok lalu menekan **Enter** atau **Kirim jawaban**. Sistem otomatis mencocokkannya dengan kunci jawaban; huruf besar/kecil dan spasi berlebih diabaikan. Input kosong tidak dikirim.

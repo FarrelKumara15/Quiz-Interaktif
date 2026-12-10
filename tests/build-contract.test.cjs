@@ -134,7 +134,7 @@ test('dist assets are inline-safe and follow XSS, storage, shortcut, and reduced
   }
 
   // Backward-compatible storage key and schema
-  assert.match(appJs, /STORAGE_KEY\s*=\s*'adu-pintar-v1'/);
+  assert.match(appJs, /STORAGE_KEY\s*=\s*'adu-pintar-error-correction-v1'/);
   assert.match(appJs, /localStorage\.setItem\(\s*STORAGE_KEY\s*,\s*JSON\.stringify\(\{\s*bank,\s*state,\s*history\s*\}\)\s*\)/);
 
   // Keyboard shortcut guards (modifiers, open dialogs, text inputs)

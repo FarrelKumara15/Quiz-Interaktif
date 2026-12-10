@@ -20,7 +20,7 @@ Timer dapat dijeda oleh host. Host tetap dapat mengetik dan mengirim jawaban saa
 
 ## Bank soal
 
-Klik **Bank soal**, isi **Tingkat**, **Pertanyaan**, dan **Jawaban**, lalu **Tambah soal**. Tersedia edit, hapus, impor JSON, dan ekspor JSON. Bank awal berisi 60 contoh soal pengetahuan umum.
+Klik **Bank soal**, isi **Tingkat**, **Pertanyaan**, dan **Jawaban**, lalu **Tambah soal**. Tersedia edit, hapus, impor JSON, dan ekspor JSON. Bank awal berisi **100 soal Error Correction** dari daftar pengguna: **50 Mudah** dan **50 Sulit**. Paket impor lengkap tersedia di [bank-soal-error-correction.json](bank-soal-error-correction.json). Kode dan angka, termasuk `P1`, `000`, dan `0110011`, disimpan sebagai teks.
 
 Bank soal dan progres tersimpan **di browser/perangkat yang dipakai** melalui localStorage, bukan otomatis ke GitHub atau perangkat lain. Ekspor untuk mencadangkan/memindahkan bank soal. Mengimpor mengganti bank soal dan mereset permainan setelah konfirmasi.
 
@@ -48,3 +48,9 @@ npm run build
 ```
 
 Tidak ada dependensi npm yang perlu diinstal. Lihat [PANDUAN.md](PANDUAN.md) untuk aturan dan kontrol host.
+
+## Paket Error Correction
+
+Paket ini membuka sesi penyimpanan browser baru agar seluruh 100 soal langsung aktif. Bank dan progres lama tetap tersimpan pada kunci penyimpanan sebelumnya. Setelah paket ini dibuka, perubahan soal dan progresnya tetap tersimpan otomatis pada sesi Error Correction. Tampilan Pixel F1 dan papan 30 petak mengikuti versi proyek yang ada.
+
+Teks soal dan kunci diimpor sesuai daftar pengguna; beberapa pertanyaan merujuk pada PPT yang tidak disertakan.
