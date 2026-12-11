@@ -29,6 +29,7 @@ let lastWholeSec = 10;
 let toastId;
 let hoveredPos = null;
 let muted = false;
+let pendingBoardAnimation = null;
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -212,11 +213,11 @@ function avatar(i) {
   return a;
 }
 
-function toast(text) {
+function toast(text, duration = 3200) {
   $('toast').textContent = text;
   $('toast').classList.add('show');
   clearTimeout(toastId);
-  toastId = setTimeout(() => $('toast').classList.remove('show'), 3200);
+  toastId = setTimeout(() => $('toast').classList.remove('show'), duration);
 }
 
 function remember() {
@@ -681,7 +682,7 @@ function showLetters(reveal) {
     const w = el('div', 'letter-word');
     for (const ch of Array.from(word)) {
       const isLetter = /[\p{L}\p{N}]/u.test(ch);
-      w.append(el('span', 'letter' + (reveal ? ' revealed' : ''), reveal || !isLetter ? ch : ''));
+      w.append(el('span', 'letter' + (reveal ? ' revealed' : ''), reveal || !isLetter ? ch.toUpperCase() : ''));
     }
     $('letterBoxes').append(w);
   }
@@ -781,7 +782,10 @@ function showQuestion() {
   showLetters(false);
   $('answerForm').hidden = false;
   $('cancelQuestionBtn').hidden = false;
+  $('continueWrongBtn').hidden = true;
+  $('questionFeedback').className = 'feedback';
   $('questionFeedback').textContent = '';
+  pendingBoardAnimation = null;
   lastWholeSec = Math.ceil(p.ms / 1000);
   updateTimer();
   if (!$('questionDialog').open) $('questionDialog').showModal();
@@ -809,6 +813,21 @@ function startQuestion(level) {
   persist();
 }
 
+async function finishAssessment(team, from, to, delta) {
+  if (busy) return;
+  pendingBoardAnimation = null;
+  busy = true;
+  render();
+  pieceAt(team, from);
+  $('questionDialog').close();
+  // Paint the uncovered board before starting the F1 track animation.
+  $('piece-' + team).scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await animate(team, from, to, delta);
+  busy = false;
+  nextRound();
+}
+
 async function assess(result) {
   if (!state.pending || state.pending.result || busy) return;
   if (result !== 'timeout' && state.pending.running && Date.now() >= deadline) result = 'timeout';
@@ -817,17 +836,28 @@ async function assess(result) {
   const p = state.pending;
   const from = state.teams[p.team].position;
   E.grade(state, result, bankTotal());
-  busy = true;
   persist();
-  render();
-  pieceAt(p.team, from);
-  $('questionDialog').close();
-  // Paint the uncovered board before starting the F1 track animation.
-  $('piece-' + p.team).scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
-  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  await animate(p.team, from, state.teams[p.team].position, p.delta);
-  busy = false;
-  nextRound();
+
+  if (result === 'wrong') {
+    SoundFX.timeout();
+    showLetters(true);
+    updateTimer();
+    $('answerForm').hidden = true;
+    $('cancelQuestionBtn').hidden = true;
+    const fb = $('questionFeedback');
+    fb.className = 'feedback is-wrong';
+    fb.replaceChildren(
+      el('span', 'feedback-tag', '✗ JAWABAN SALAH · SPIN-OUT −1 PETAK'),
+      el('span', 'feedback-detail', 'Jawaban tim: "' + String(p.answer || '').trim() + '"'),
+      el('strong', 'feedback-answer', 'JAWABAN BENAR: ' + p.question.answer)
+    );
+    $('continueWrongBtn').hidden = false;
+    $('continueWrongBtn').focus();
+    pendingBoardAnimation = { team: p.team, from, to: state.teams[p.team].position, delta: p.delta };
+    return;
+  }
+
+  await finishAssessment(p.team, from, state.teams[p.team].position, p.delta);
 }
 
 function submitAnswer(event) {
@@ -858,7 +888,10 @@ function nextRound() {
   $('questionDialog').close();
   persist();
   render();
-  toast('Kelompok ' + (p.team + 1) + ' · ' + message + ' Kunci: ' + p.question.answer + '.');
+  toast(
+    'Kelompok ' + (p.team + 1) + ' · ' + message + ' Kunci: ' + p.question.answer + '.',
+    p.result === 'correct' ? 3200 : 5000
+  );
   if (state.ended) showWinner();
 }
 
@@ -1173,6 +1206,12 @@ $('cancelQuestionBtn').onclick = () => {
   );
   updateTimer();
   persist();
+};
+
+$('continueWrongBtn').onclick = () => {
+  if (!pendingBoardAnimation || busy) return;
+  const { team, from, to, delta } = pendingBoardAnimation;
+  void finishAssessment(team, from, to, delta);
 };
 
 $('questionDialog').addEventListener('cancel', e => e.preventDefault());

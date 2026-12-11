@@ -1622,6 +1622,39 @@ input:focus, textarea:focus, select:focus {
   min-height: 20px;
 }
 
+.feedback.is-wrong {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #2A112A;
+  border: 2px solid var(--red);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.feedback-tag {
+  font-family: var(--pixel);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #FF6B81;
+}
+
+.feedback-detail {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.feedback-answer {
+  font-family: var(--pixel);
+  font-size: clamp(13px, 1.6vw, 17px);
+  line-height: 1.5;
+  color: var(--lime);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
 /* Info & Bank Dialogs */
 .info-dialog {
   width: min(640px, 94vw);
